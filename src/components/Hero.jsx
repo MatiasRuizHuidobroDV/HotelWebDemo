@@ -15,13 +15,13 @@ function Hero({ data }) {
             </p>
             <div className="mt-10 flex flex-wrap gap-4">
               <a
-                href="#booking"
+                href="#/reservas"
                 className="inline-flex items-center justify-center rounded-full bg-brand-900 px-6 py-3 text-sm font-semibold text-brand-50 shadow-lg transition hover:bg-[#2f2318]"
               >
                 {data.ctaPrimary}
               </a>
               <a
-                href="#amenities"
+                href="#/comodidades"
                 className="inline-flex items-center justify-center rounded-full border border-[#d2b39d] bg-white px-6 py-3 text-sm font-semibold text-brand-900 transition hover:border-[#b29a84] hover:bg-[#f8f0e8]"
               >
                 {data.ctaSecondary}

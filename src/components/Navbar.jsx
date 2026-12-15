@@ -1,13 +1,9 @@
 import { useEffect, useState } from 'react';
+import { ROUTES } from '../router';
 
-const navItems = [
-  { label: 'Habitaciones', href: '#rooms' },
-  { label: 'Comodidades', href: '#amenities' },
-  { label: 'Ubicación', href: '#location' },
-  { label: 'Reseñas', href: '#reviews' },
-];
+const navItems = ROUTES.filter((r) => r.path !== '/' && r.path !== '/reservas').map((r) => ({ label: r.label, href: `#${r.path}` }));
 
-function Navbar() {
+function Navbar({ current }) {
   const [isOpen, setIsOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
 
@@ -25,7 +21,7 @@ function Navbar() {
       }`}
     >
       <div className="mx-auto flex max-w-7xl items-center justify-between px-5 py-4 lg:px-8">
-        <a href="#top" className="group flex items-center gap-3" aria-label="Hotel Brisa, ir al inicio">
+        <a href="#/" className="group flex items-center gap-3" aria-label="Hotel Brisa, ir al inicio">
           <span className="flex h-11 w-11 items-center justify-center rounded-2xl bg-brand-900 text-brand-50 shadow-md shadow-[#3d2a1d]/25 transition group-hover:scale-105">
             <svg className="h-6 w-6" viewBox="0 0 24 24" fill="none" aria-hidden="true">
               <path d="M2 19 9 8l4 6 2-3 7 8H2Z" stroke="currentColor" strokeWidth="1.6" strokeLinejoin="round" />
@@ -39,12 +35,13 @@ function Navbar() {
         </a>
         <nav className="hidden items-center gap-1 md:flex">
           {navItems.map((item) => (
-            <a key={item.href} href={item.href} className="rounded-full px-4 py-2 text-sm font-medium text-[#6f513d] transition hover:bg-[#efe3d7] hover:text-brand-900">
+            <a key={item.href} href={item.href} aria-current={`#${current}` === item.href ? 'page' : undefined}
+              className={`rounded-full px-4 py-2 text-sm font-medium transition hover:bg-[#efe3d7] hover:text-brand-900 ${`#${current}` === item.href ? 'bg-[#efe3d7] text-brand-900' : 'text-[#6f513d]'}`}>
               {item.label}
             </a>
           ))}
           <a
-            href="#booking"
+            href="#/reservas"
             className="ml-3 rounded-full bg-brand-900 px-5 py-2.5 text-sm font-semibold text-brand-50 shadow-sm transition hover:bg-[#2f2318]"
           >
             Reserve ahora
@@ -70,13 +67,14 @@ function Navbar() {
                 key={item.href}
                 href={item.href}
                 onClick={() => setIsOpen(false)}
-                className="block rounded-xl px-3 py-2 text-base font-medium text-brand-700 hover:bg-[#efe3d7]"
+                aria-current={`#${current}` === item.href ? 'page' : undefined}
+                className={`block rounded-xl px-3 py-2 text-base font-medium hover:bg-[#efe3d7] ${`#${current}` === item.href ? 'bg-[#efe3d7] text-brand-900' : 'text-brand-700'}`}
               >
                 {item.label}
               </a>
             ))}
             <a
-              href="#booking"
+              href="#/reservas"
               onClick={() => setIsOpen(false)}
               className="inline-flex w-full items-center justify-center rounded-full bg-brand-900 px-4 py-2 text-base font-semibold text-brand-50 shadow-sm hover:bg-[#2f2318]"
             >
