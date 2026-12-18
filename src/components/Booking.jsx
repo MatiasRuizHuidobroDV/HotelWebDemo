@@ -104,7 +104,7 @@ function Booking({ data, email, phone }) {
                         rel="noopener noreferrer"
                         className="rounded-full border border-brand-900 px-4 py-2 font-semibold text-brand-900 hover:bg-white/60"
                       >
-                        Consultar por Gmail
+                        Consultar por Email
                       </a>
                     </div>
                   </div>
